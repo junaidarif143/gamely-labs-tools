@@ -11,11 +11,11 @@ defined( 'ABSPATH' ) || exit;
 define( 'GL_TOOLS_ADSENSE_PUB', 'pub-3391763778564662' );
 
 /**
- * Which ad network runs the site: 'ezoic' (default) or 'adsense'.
- * Switch with the option gl_ad_provider; no code change needed to go back.
+ * Which ad network runs the site: 'adsense' (default) or 'ezoic'.
+ * Ezoic declined the site in Dec 2026 (traffic quality), so its scripts are off until we re-apply.
  */
 function gl_tools_ad_provider() {
-	return 'adsense' === get_option( 'gl_ad_provider', 'ezoic' ) ? 'adsense' : 'ezoic';
+	return 'ezoic' === get_option( 'gl_ad_provider', 'adsense' ) ? 'ezoic' : 'adsense';
 }
 
 /** Ezoic ads.txt manager (Ezoic's shared ID 19390 + our domain). */
@@ -62,7 +62,9 @@ function gl_tools_adsense_head() {
 	}
 	$client = 'ca-' . GL_TOOLS_ADSENSE_PUB;
 	echo '<meta name="google-adsense-account" content="' . esc_attr( $client ) . '">' . "\n";
-	echo '<meta name="ezoic-site-verification" content="PBqMhe9U8VfxMw3Y0c2X1FMi547FXV" />' . "\n";
+	if ( 'ezoic' === gl_tools_ad_provider() ) {
+		echo '<meta name="ezoic-site-verification" content="PBqMhe9U8VfxMw3Y0c2X1FMi547FXV" />' . "\n";
+	}
 	if ( 'ezoic' === gl_tools_ad_provider() ) {
 		return; // Ezoic serves Google demand itself; AdSense Auto ads would clash.
 	}
