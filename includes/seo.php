@@ -189,3 +189,21 @@ add_action( 'init', function () {
 	}
 	update_option( 'gl_tools_tz_set', 1 );
 }, 5 );
+
+/**
+ * Site-ownership verification tags for search engines and platforms.
+ * name => content. Add new ones here (e.g. Pinterest's p:domain_verify).
+ */
+function gl_tools_verification_tags() {
+	return array(
+		'msvalidate.01' => 'B462A819F8CF04F7DA4727B2EA36D6DE', // Bing Webmaster Tools (junaidarif545@gmail.com).
+	);
+}
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	foreach ( gl_tools_verification_tags() as $name => $content ) {
+		echo '<meta name="' . esc_attr( $name ) . '" content="' . esc_attr( $content ) . '" />' . "\n";
+	}
+}, 1 );
