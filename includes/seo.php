@@ -196,7 +196,8 @@ add_action( 'init', function () {
  */
 function gl_tools_verification_tags() {
 	return array(
-		'msvalidate.01' => 'B462A819F8CF04F7DA4727B2EA36D6DE', // Bing Webmaster Tools (junaidarif545@gmail.com).
+		'msvalidate.01'    => 'B462A819F8CF04F7DA4727B2EA36D6DE', // Bing Webmaster Tools (junaidarif545@gmail.com).
+		'p:domain_verify' => 'a9f16f6a89ebe16c70a58ee096d22519', // Pinterest, Gamely Labs business account (junaidarifid1@gmail.com).
 	);
 }
 add_action( 'wp_head', function () {
